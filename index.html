@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>AR Library Demo</title>
+
+  <script src="https://aframe.io/releases/1.0.4/aframe.min.js"></script>
+  <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+
+  <script>
+    let page = 1;
+
+    function nextPage() {
+      page = page % 3 + 1;
+      document.querySelector('#p1').setAttribute('visible', page === 1);
+      document.querySelector('#p2').setAttribute('visible', page === 2);
+      document.querySelector('#p3').setAttribute('visible', page === 3);
+    }
+
+    document.addEventListener('click', () => {
+      nextPage();
+    });
+  </script>
+</head>
+
+<body style="margin:0; overflow:hidden;">
+  <a-scene embedded arjs>
+
+    <!-- <a-marker preset="hiro"> -->
+      <a-marker type="pattern" url="marker/pattern-234.patt">
+
+
+      <!-- PAGE 1 -->
+      <a-entity id="p1">
+
+      <a-entity
+          gltf-model="url(model/paladins_book.glb)"
+          scale="8 8 8  "
+          position="-4 -0 0"
+          rotation="-90 0 0"
+        ></a-entity>
+
+        <a-plane width="5" height="5" rotation="-90 0 0" color="#FFFFFF"></a-plane>
+        <a-text
+          value="📘 Books\n\nBorrow: 30 days\nReturn: 1F desk"
+          rotation="-90 0 0"
+          position="0 0.01 0"
+          width="4.5"
+          align="center"
+          color="#000">
+        </a-text>
+      </a-entity>
+
+      <!-- PAGE 2 -->
+      <a-entity id="p2" visible="false">
+
+              <a-entity
+          gltf-model="url(model/bookshelf1.glb)"
+          scale="1 1 1 "
+          position="-4 0 0"
+          rotation="-90 0 0"
+        ></a-entity>
+
+
+        <a-plane  rotation="-90 0 0" ></a-plane>
+
+        <!-- 这里放图片 -->
+        <a-image
+          src="hb.jpg"
+          width="4.5"
+          height="3"
+          rotation="-90 0 0"
+          position="0 0.02 0">
+        </a-image>
+
+        <a-text
+          value="📚 Library Areas\n\n• General Library\n• Special Library"
+          rotation="-90 0 0"
+          position="3 -1.2 0"
+          width="4.5"
+          align="center"
+          color="#000">
+        </a-text>
+      </a-entity>
+
+      <!-- PAGE 3 -->
+      <a-entity id="p3" visible="false">
+
+
+         <a-entity
+          gltf-model="url(model/computer.glb)"
+          scale="0.0003 0.0003 0.0003 "
+          position="-5 -4 0"
+          rotation="-90 0 0"
+        ></a-entity>
+
+
+        <a-entity
+          gltf-model="url(model/stair.glb)"
+          scale="1 1 1 "
+          position="-5 2 3 "
+          rotation="-90 0 0"
+        ></a-entity>
+
+
+        <a-plane  rotation="-90 0 0" ></a-plane>
+
+        <!-- 这里放图片 -->
+        <a-image
+          src="cute.png"
+          width="4.5"
+          height="3"
+          rotation="-90 0 0"
+          position="0 0.02 0">
+        </a-image>
+
+        <a-text
+          value="🔍 Book Search\n\nOPAC System\nLocation: 2F"
+          rotation="-90 0 0"
+          position="0 -1.2 0"
+          width="4.5"
+          align="center"
+          color="#000">
+        </a-text>
+      </a-entity>
+
+    </a-marker>
+
+    <a-entity camera></a-entity>
+  </a-scene>
+</body>
+</html>
